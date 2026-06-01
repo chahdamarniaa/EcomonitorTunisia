@@ -1,0 +1,1711 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>EcoMonitor Tunisia — Environmental Intelligence Platform</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,400&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.js"></script>
+<style>
+/* ═══════════════════════════════════════════════════════════════════
+   ECOMONITOR TUNISIA — COMPLETE STYLESHEET
+   ═══════════════════════════════════════════════════════════════════ */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --green:       #22c55e;
+  --green-dark:  #16a34a;
+  --green-glow:  rgba(34,197,94,0.15);
+  --blue:        #0ea5e9;
+  --blue-glow:   rgba(14,165,233,0.12);
+  --teal:        #14b8a6;
+  --yellow:      #eab308;
+  --orange:      #f97316;
+  --red:         #ef4444;
+  --purple:      #a855f7;
+
+  --bg:          #0a1628;
+  --bg-deep:     #060e1a;
+  --card:        #0f1e30;
+  --card-hover:  #132436;
+  --border:      #1a3048;
+  --border-soft: rgba(26,48,72,0.6);
+
+  --text:        #e8f4ff;
+  --text-muted:  #5e8aaa;
+  --text-dim:    #3a5e7a;
+
+  --radius-sm:   6px;
+  --radius-md:   10px;
+  --radius-lg:   14px;
+  --radius-xl:   18px;
+
+  --shadow-card: 0 4px 24px rgba(0,0,0,0.35);
+  --shadow-glow: 0 0 40px rgba(34,197,94,0.08);
+}
+
+/* ── Base ─────────────────────────────────────────────────────────── */
+html { scroll-behavior: smooth; }
+body {
+  font-family: 'DM Sans', system-ui, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  min-height: 100vh;
+  overflow-x: hidden;
+  line-height: 1.6;
+}
+h1, h2, h3, h4, h5 { font-family: 'Syne', sans-serif; line-height: 1.2; }
+button { font-family: inherit; cursor: pointer; }
+input, select { font-family: inherit; }
+
+/* ── Scrollbar ────────────────────────────────────────────────────── */
+::-webkit-scrollbar { width: 5px; height: 5px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--border); border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: #2a4860; }
+
+/* ══════════════════════════════════════════════════════════════════
+   LAYOUT
+   ══════════════════════════════════════════════════════════════════ */
+#app { display: flex; flex-direction: column; min-height: 100vh; }
+
+/* ── Topbar ───────────────────────────────────────────────────────── */
+#topbar {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 0 28px;
+  height: 60px;
+  background: var(--bg-deep);
+  border-bottom: 1px solid var(--border);
+  position: sticky;
+  top: 0;
+  z-index: 200;
+  box-shadow: 0 1px 20px rgba(0,0,0,0.4);
+}
+.topbar-logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  text-decoration: none;
+}
+.logo-icon { font-size: 24px; line-height: 1; }
+.logo-text { font-family: 'Syne', sans-serif; font-size: 18px; font-weight: 800; color: var(--green); letter-spacing: -0.3px; }
+.logo-sub { font-size: 10px; color: var(--text-muted); margin-top: 1px; letter-spacing: 0.5px; }
+.topbar-spacer { flex: 1; }
+.live-badge {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 10px;
+  font-weight: 700;
+  color: var(--green);
+  letter-spacing: 1.5px;
+  border: 1px solid rgba(34,197,94,0.35);
+  border-radius: 20px;
+  padding: 4px 10px;
+  background: rgba(34,197,94,0.06);
+}
+.live-dot {
+  width: 6px; height: 6px;
+  border-radius: 50%;
+  background: var(--green);
+  animation: livePulse 1.4s ease-in-out infinite;
+}
+@keyframes livePulse { 0%,100%{opacity:1;transform:scale(1)} 50%{opacity:.4;transform:scale(.8)} }
+
+.topbar-user {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 13px;
+}
+.user-name { font-weight: 600; color: var(--text); }
+.user-role-badge {
+  background: var(--blue-glow);
+  color: var(--blue);
+  border: 1px solid rgba(14,165,233,0.25);
+  border-radius: 5px;
+  padding: 2px 9px;
+  font-size: 11px;
+  font-weight: 600;
+}
+.topbar-btn {
+  background: transparent;
+  border: 1px solid var(--border);
+  color: var(--text-muted);
+  border-radius: var(--radius-sm);
+  padding: 5px 12px;
+  font-size: 12px;
+  transition: all .15s;
+}
+.topbar-btn:hover { border-color: var(--red); color: var(--red); }
+
+/* ── Alert Banner ────────────────────────────────────────────────── */
+#alert-banner {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 9px 28px;
+  background: linear-gradient(90deg, #3b0000, #1c0000);
+  border-bottom: 1px solid rgba(239,68,68,0.25);
+  font-size: 12px;
+  color: #fca5a5;
+  cursor: pointer;
+  transition: background .2s;
+  position: sticky;
+  top: 60px;
+  z-index: 190;
+}
+#alert-banner:hover { background: linear-gradient(90deg, #4b0000, #2a0000); }
+.alert-pulse { width: 8px; height: 8px; border-radius: 50%; background: var(--red); flex-shrink: 0; animation: livePulse 1s infinite; }
+#alert-text { flex: 1; }
+.alert-cta { font-size: 11px; color: rgba(252,165,165,.6); white-space: nowrap; }
+
+/* ── Body Split ───────────────────────────────────────────────────── */
+#body { display: flex; flex: 1; }
+
+/* ── Sidebar ──────────────────────────────────────────────────────── */
+#sidebar {
+  width: 216px;
+  flex-shrink: 0;
+  background: var(--bg-deep);
+  border-right: 1px solid var(--border);
+  padding: 20px 12px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  position: sticky;
+  top: 105px;
+  height: calc(100vh - 105px);
+  overflow-y: auto;
+}
+.nav-section-label {
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--text-dim);
+  padding: 10px 12px 4px;
+  margin-top: 6px;
+}
+.nav-btn {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 12px;
+  border: none;
+  background: transparent;
+  color: var(--text-muted);
+  border-radius: var(--radius-md);
+  font-size: 13px;
+  font-weight: 500;
+  width: 100%;
+  text-align: left;
+  transition: all .15s;
+  border-left: 2px solid transparent;
+}
+.nav-btn:hover { background: rgba(14,165,233,0.07); color: var(--text); }
+.nav-btn.active {
+  background: rgba(34,197,94,0.10);
+  color: var(--green);
+  border-left-color: var(--green);
+  font-weight: 600;
+}
+.nav-icon { font-size: 16px; width: 22px; text-align: center; }
+.sidebar-footer {
+  margin-top: auto;
+  padding: 12px;
+  border-top: 1px solid var(--border);
+  font-size: 10px;
+  color: var(--text-dim);
+  text-align: center;
+  line-height: 1.6;
+}
+
+/* ── Main Content ─────────────────────────────────────────────────── */
+#content {
+  flex: 1;
+  overflow-y: auto;
+  overflow-x: hidden;
+}
+
+/* ── Pages ────────────────────────────────────────────────────────── */
+.page { display: none; padding: 28px; animation: fadeIn .2s ease; }
+.page.active { display: block; }
+@keyframes fadeIn { from{opacity:0;transform:translateY(4px)} to{opacity:1;transform:none} }
+
+/* ══════════════════════════════════════════════════════════════════
+   COMPONENTS
+   ══════════════════════════════════════════════════════════════════ */
+
+/* ── Page Header ─────────────────────────────────────────────────── */
+.page-header { margin-bottom: 24px; }
+.page-title { font-family: 'Syne', sans-serif; font-size: 26px; font-weight: 800; color: var(--text); margin-bottom: 4px; }
+.page-subtitle { font-size: 14px; color: var(--text-muted); }
+
+/* ── Cards ────────────────────────────────────────────────────────── */
+.card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 20px;
+  box-shadow: var(--shadow-card);
+}
+.card-glass {
+  background: rgba(14,165,233,0.04);
+  border: 1px solid rgba(14,165,233,0.15);
+  border-radius: var(--radius-lg);
+  padding: 20px;
+}
+.card-danger {
+  background: rgba(239,68,68,0.04);
+  border: 1px solid rgba(239,68,68,0.18);
+  border-radius: var(--radius-lg);
+  padding: 20px;
+}
+.card-title {
+  font-family: 'Syne', sans-serif;
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--text);
+  margin-bottom: 14px;
+}
+
+/* ── KPI Cards ────────────────────────────────────────────────────── */
+.kpi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 12px; margin-bottom: 20px; }
+.kpi {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 18px 20px;
+  transition: border-color .2s, transform .15s;
+}
+.kpi:hover { transform: translateY(-1px); border-color: #2a4860; }
+.kpi-label { font-size: 10px; font-weight: 700; letter-spacing: 1.2px; text-transform: uppercase; color: var(--text-muted); margin-bottom: 8px; }
+.kpi-value { font-family: 'Syne', sans-serif; font-size: 30px; font-weight: 800; line-height: 1; }
+.kpi-sub { font-size: 12px; color: var(--text-muted); margin-top: 5px; }
+
+/* ── Grid Layouts ────────────────────────────────────────────────── */
+.grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.grid-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 16px; }
+.grid-auto { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 14px; }
+.flex-row { display: flex; gap: 16px; }
+.flex-row > .card { flex: 1; }
+
+/* ── Progress Bars ────────────────────────────────────────────────── */
+.metric-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 6px 0;
+  border-bottom: 1px solid rgba(26,48,72,.4);
+}
+.metric-row:last-child { border-bottom: none; }
+.metric-label { font-size: 11px; font-weight: 600; color: var(--text-muted); text-transform: uppercase; letter-spacing: .6px; width: 148px; flex-shrink: 0; }
+.metric-bar-bg { flex: 1; height: 5px; background: var(--border); border-radius: 3px; overflow: hidden; }
+.metric-bar { height: 5px; border-radius: 3px; transition: width .6s cubic-bezier(.4,0,.2,1); }
+.metric-val { font-size: 13px; font-weight: 700; width: 34px; text-align: right; }
+
+/* ── Badges ───────────────────────────────────────────────────────── */
+.badge {
+  display: inline-block;
+  padding: 3px 9px;
+  border-radius: var(--radius-sm);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: .3px;
+}
+.badge-good    { background: rgba(34,197,94,.15);  color: var(--green);  }
+.badge-mod     { background: rgba(234,179,8,.15);  color: var(--yellow); }
+.badge-concern { background: rgba(249,115,22,.15); color: var(--orange); }
+.badge-crit    { background: rgba(239,68,68,.15);  color: var(--red);    }
+
+/* ── Alerts ───────────────────────────────────────────────────────── */
+.alert-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  padding: 16px;
+  border-radius: var(--radius-md);
+  margin-bottom: 10px;
+  transition: transform .15s;
+}
+.alert-item:hover { transform: translateX(2px); }
+.alert-critical { background: rgba(239,68,68,.06); border: 1px solid rgba(239,68,68,.2); }
+.alert-warning  { background: rgba(249,115,22,.06); border: 1px solid rgba(249,115,22,.2); }
+.alert-info     { background: rgba(14,165,233,.06); border: 1px solid rgba(14,165,233,.2); }
+.alert-sev-icon { font-size: 18px; flex-shrink: 0; margin-top: 1px; }
+.alert-title { font-weight: 700; font-size: 13px; margin-bottom: 4px; }
+.alert-msg { font-size: 12px; color: var(--text-muted); line-height: 1.5; margin-bottom: 5px; }
+.alert-meta { font-size: 11px; color: var(--text-dim); }
+.alert-tag {
+  font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: .8px;
+  border: 1px solid; border-radius: 4px; padding: 3px 8px; white-space: nowrap; margin-left: auto;
+}
+
+/* ── Table ────────────────────────────────────────────────────────── */
+.eco-table { width: 100%; border-collapse: collapse; font-size: 13px; }
+.eco-table th {
+  text-align: left; padding: 10px 14px;
+  font-size: 10px; font-weight: 700; letter-spacing: 1.2px; text-transform: uppercase;
+  color: var(--text-muted); border-bottom: 1px solid var(--border);
+  background: var(--bg-deep); white-space: nowrap;
+}
+.eco-table td { padding: 11px 14px; border-bottom: 1px solid rgba(26,48,72,.4); vertical-align: middle; }
+.eco-table tr:last-child td { border-bottom: none; }
+.eco-table tbody tr:hover td { background: rgba(14,165,233,.04); }
+.eco-table td:first-child { color: var(--text-muted); font-weight: 600; }
+
+/* ── Map Grid ─────────────────────────────────────────────────────── */
+#map-grid {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 5px;
+  padding: 14px;
+}
+.gov-cell {
+  border-radius: var(--radius-md);
+  cursor: pointer;
+  padding: 7px 4px;
+  text-align: center;
+  font-size: 10px;
+  font-weight: 700;
+  transition: all .15s;
+  border: 2px solid transparent;
+  min-height: 58px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  position: relative;
+  line-height: 1.2;
+}
+.gov-cell:hover { transform: scale(1.08); z-index: 5; box-shadow: 0 4px 16px rgba(0,0,0,.4); }
+.gov-cell.selected { border-color: #fff !important; box-shadow: 0 0 0 3px rgba(255,255,255,.15); z-index: 6; }
+.gov-cell .gov-name { font-size: 9.5px; font-weight: 700; line-height: 1.2; }
+.gov-cell .gov-score { font-size: 10px; font-weight: 800; opacity: .9; }
+.gov-cell.status-good    { background: rgba(34,197,94,.22);  color: #4ade80; }
+.gov-cell.status-mod     { background: rgba(234,179,8,.20);  color: #fbbf24; }
+.gov-cell.status-concern { background: rgba(249,115,22,.20); color: #fb923c; }
+.gov-cell.status-crit    { background: rgba(239,68,68,.22);  color: #f87171; }
+
+/* ── Map Legend ───────────────────────────────────────────────────── */
+.map-legend {
+  display: flex;
+  gap: 14px;
+  flex-wrap: wrap;
+  padding: 8px 14px 2px;
+}
+.legend-item { display: flex; align-items: center; gap: 6px; font-size: 11px; color: var(--text-muted); }
+.legend-dot { width: 10px; height: 10px; border-radius: 3px; }
+
+/* ── Profile Panel ────────────────────────────────────────────────── */
+#profile-panel .placeholder {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 200px;
+  color: var(--text-dim);
+  font-size: 14px;
+  gap: 8px;
+}
+.profile-header { display: flex; align-items: flex-start; justify-content: space-between; margin-bottom: 10px; }
+.profile-name { font-family: 'Syne', sans-serif; font-size: 22px; font-weight: 800; color: var(--text); }
+.profile-arabic { font-size: 16px; color: var(--text-muted); margin-top: 2px; }
+.profile-rating {
+  text-align: center; border-radius: var(--radius-md);
+  padding: 8px 16px; min-width: 80px;
+}
+.profile-rating-val { font-family: 'Syne', sans-serif; font-size: 26px; font-weight: 800; line-height: 1; color: #fff; }
+.profile-rating-lbl { font-size: 10px; font-weight: 700; letter-spacing: .5px; color: rgba(255,255,255,.8); margin-top: 2px; }
+.profile-pop { font-size: 12px; color: var(--text-muted); margin-bottom: 16px; }
+.profile-desc { font-size: 13px; color: #a8c4d8; line-height: 1.7; margin-bottom: 16px; padding-bottom: 16px; border-bottom: 1px solid var(--border); }
+.metrics-title { font-size: 10px; font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase; color: var(--text-muted); margin-bottom: 10px; }
+
+/* ── Sources / Recs ───────────────────────────────────────────────── */
+.sources-list, .recs-list { list-style: none; display: flex; flex-direction: column; gap: 6px; margin-top: 8px; }
+.sources-list li { font-size: 12px; color: var(--text-muted); padding: 5px 0; border-bottom: 1px solid rgba(249,115,22,.08); display: flex; gap: 8px; }
+.sources-list li::before { content: '•'; color: var(--orange); flex-shrink: 0; }
+.recs-list li { font-size: 12px; color: var(--text-muted); padding: 5px 0; border-bottom: 1px solid rgba(34,197,94,.08); display: flex; gap: 8px; }
+.recs-list li::before { content: '→'; color: var(--green); flex-shrink: 0; }
+
+/* ── Charts ───────────────────────────────────────────────────────── */
+.chart-container { position: relative; width: 100%; }
+.chart-sm  { height: 200px; }
+.chart-md  { height: 260px; }
+.chart-lg  { height: 320px; }
+.chart-xl  { height: 380px; }
+
+/* ── Chart Legend ─────────────────────────────────────────────────── */
+.chart-legend { display: flex; flex-wrap: wrap; gap: 14px; margin-bottom: 12px; }
+.chart-legend-item { display: flex; align-items: center; gap: 6px; font-size: 12px; color: var(--text-muted); }
+.chart-legend-dot { width: 10px; height: 10px; border-radius: 2px; }
+
+/* ── Ranking List ─────────────────────────────────────────────────── */
+.rank-list { display: flex; flex-direction: column; gap: 0; }
+.rank-item { display: flex; align-items: center; gap: 10px; padding: 9px 0; border-bottom: 1px solid rgba(26,48,72,.4); }
+.rank-item:last-child { border-bottom: none; }
+.rank-num { font-size: 12px; font-weight: 700; color: var(--text-dim); width: 18px; flex-shrink: 0; }
+.rank-name { flex: 1; font-size: 13px; color: var(--text); }
+.rank-score { font-size: 14px; font-weight: 800; }
+
+/* ── Education Cards ──────────────────────────────────────────────── */
+.edu-card { background: var(--card); border: 1px solid var(--border); border-radius: var(--radius-lg); padding: 22px; transition: border-color .2s, transform .15s; }
+.edu-card:hover { transform: translateY(-2px); }
+.edu-icon { font-size: 30px; margin-bottom: 12px; }
+.edu-title { font-family: 'Syne', sans-serif; font-size: 16px; font-weight: 700; margin-bottom: 10px; }
+.edu-body { font-size: 13px; color: var(--text-muted); line-height: 1.75; }
+
+/* ── Mdhilla Page ─────────────────────────────────────────────────── */
+.mdhilla-hero {
+  background: linear-gradient(135deg, #1a0505 0%, #180b00 60%, #0f1628 100%);
+  border: 1px solid rgba(239,68,68,.22);
+  border-radius: var(--radius-xl);
+  padding: 32px 36px;
+  margin-bottom: 22px;
+  position: relative;
+  overflow: hidden;
+}
+.mdhilla-hero::before {
+  content: '';
+  position: absolute; top: -60px; right: -60px;
+  width: 220px; height: 220px;
+  background: radial-gradient(circle, rgba(239,68,68,.08) 0%, transparent 70%);
+  pointer-events: none;
+}
+.mdhilla-tag { font-size: 10px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; color: var(--red); margin-bottom: 10px; }
+.mdhilla-title { font-family: 'Syne', sans-serif; font-size: 28px; font-weight: 800; color: var(--text); margin-bottom: 12px; line-height: 1.2; }
+.mdhilla-sub { font-size: 14px; color: #a8c4d8; line-height: 1.75; max-width: 700px; }
+
+/* ── Recommendation Block ─────────────────────────────────────────── */
+.rec-block { background: var(--bg); border-radius: var(--radius-md); padding: 14px 16px; margin-bottom: 10px; border-left: 3px solid var(--green); }
+.rec-label { font-size: 12px; font-weight: 700; color: var(--green); margin-bottom: 5px; }
+.rec-body { font-size: 12px; color: var(--text-muted); line-height: 1.6; }
+
+/* ── Quote ────────────────────────────────────────────────────────── */
+.quote-block {
+  background: rgba(239,68,68,.05);
+  border-left: 3px solid var(--red);
+  border-radius: 0 var(--radius-md) var(--radius-md) 0;
+  padding: 16px 20px;
+  margin-top: 16px;
+}
+.quote-text { font-size: 13px; font-style: italic; color: var(--text); line-height: 1.7; }
+.quote-attr { font-size: 11px; color: var(--text-muted); margin-top: 8px; }
+
+/* ── Did You Know ─────────────────────────────────────────────────── */
+.dyk-item { display: flex; gap: 12px; padding: 10px 0; border-bottom: 1px solid var(--border); font-size: 13px; color: var(--text-muted); line-height: 1.6; }
+.dyk-item:last-child { border-bottom: none; }
+
+/* ── Login Page ───────────────────────────────────────────────────── */
+#page-login {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: radial-gradient(ellipse at 50% 40%, rgba(34,197,94,.06) 0%, transparent 60%), var(--bg);
+}
+.login-wrap { width: 380px; }
+.login-logo-area { text-align: center; margin-bottom: 32px; }
+.login-emoji { font-size: 52px; margin-bottom: 14px; display: block; }
+.login-title { font-family: 'Syne', sans-serif; font-size: 26px; font-weight: 800; color: var(--green); margin-bottom: 4px; }
+.login-subtitle { font-size: 13px; color: var(--text-muted); }
+.login-card { background: var(--card); border: 1px solid var(--border); border-radius: var(--radius-xl); padding: 30px; box-shadow: var(--shadow-card), 0 0 60px rgba(34,197,94,.04); }
+.login-creds {
+  background: var(--bg-deep);
+  border-radius: var(--radius-md);
+  padding: 12px 14px;
+  margin-bottom: 20px;
+  border: 1px solid var(--border);
+}
+.login-creds-title { font-size: 11px; font-weight: 700; color: var(--blue); margin-bottom: 7px; letter-spacing: .5px; }
+.login-creds-row { font-size: 12px; color: var(--text-muted); padding: 2px 0; font-family: 'DM Sans', monospace; }
+.login-label { font-size: 12px; font-weight: 600; color: var(--text-muted); margin-bottom: 6px; display: block; letter-spacing: .3px; }
+.login-input {
+  width: 100%;
+  background: var(--bg-deep);
+  border: 1px solid var(--border);
+  color: var(--text);
+  border-radius: var(--radius-md);
+  padding: 11px 14px;
+  font-size: 13px;
+  margin-bottom: 12px;
+  transition: border-color .15s;
+  outline: none;
+}
+.login-input:focus { border-color: var(--blue); }
+.login-input::placeholder { color: var(--text-dim); }
+.login-error { color: var(--red); font-size: 12px; margin-bottom: 10px; display: none; }
+.btn-primary {
+  width: 100%;
+  background: linear-gradient(90deg, var(--green), var(--green-dark));
+  color: #fff;
+  border: none;
+  border-radius: var(--radius-md);
+  padding: 12px;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: opacity .15s, transform .1s;
+  letter-spacing: .3px;
+}
+.btn-primary:hover { opacity: .9; }
+.btn-primary:active { transform: scale(.98); }
+.btn-secondary {
+  width: 100%;
+  background: transparent;
+  color: var(--blue);
+  border: 1px solid rgba(14,165,233,.3);
+  border-radius: var(--radius-md);
+  padding: 11px;
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  margin-top: 8px;
+  transition: all .15s;
+}
+.btn-secondary:hover { background: var(--blue-glow); border-color: var(--blue); }
+
+/* ── Responsive ───────────────────────────────────────────────────── */
+@media (max-width: 1100px) {
+  #sidebar { width: 190px; }
+}
+@media (max-width: 900px) {
+  #sidebar { display: none; }
+  .grid-2 { grid-template-columns: 1fr; }
+  .flex-row { flex-direction: column; }
+  #map-grid { grid-template-columns: repeat(4, 1fr); }
+}
+@media (max-width: 600px) {
+  .page { padding: 16px; }
+  #topbar { padding: 0 16px; }
+  .login-wrap { width: 100%; padding: 16px; }
+  .kpi-grid { grid-template-columns: 1fr 1fr; }
+}
+
+/* ── Utility ──────────────────────────────────────────────────────── */
+.mt-4  { margin-top: 4px;  }
+.mt-8  { margin-top: 8px;  }
+.mt-12 { margin-top: 12px; }
+.mt-16 { margin-top: 16px; }
+.mt-20 { margin-top: 20px; }
+.mb-12 { margin-bottom: 12px; }
+.mb-16 { margin-bottom: 16px; }
+.mb-20 { margin-bottom: 20px; }
+.gap-12 { gap: 12px; }
+.divider { border: none; border-top: 1px solid var(--border); margin: 16px 0; }
+.text-muted { color: var(--text-muted); }
+.text-green { color: var(--green); }
+.text-red   { color: var(--red);   }
+.text-blue  { color: var(--blue);  }
+.fw-700 { font-weight: 700; }
+.fw-800 { font-weight: 800; }
+.font-syne { font-family: 'Syne', sans-serif; }
+</style>
+</head>
+<body>
+
+<div id="app">
+
+  <!-- ╔══════════════════════════════════╗ -->
+  <!-- ║         LOGIN PAGE               ║ -->
+  <!-- ╚══════════════════════════════════╝ -->
+  <div id="page-login">
+    <div class="login-wrap">
+      <div class="login-logo-area">
+        <span class="login-emoji">🌿</span>
+        <div class="login-title">EcoMonitor Tunisia</div>
+        <div class="login-subtitle">Environmental Intelligence Platform — منصة الرصد البيئي</div>
+      </div>
+      <div class="login-card">
+        <label class="login-label">Username</label>
+        <input id="login-user" class="login-input" type="text" placeholder="Enter username…" autocomplete="username">
+        <label class="login-label">Password</label>
+        <input id="login-pass" class="login-input" type="password" placeholder="Enter password…" autocomplete="current-password">
+        <div id="login-error" class="login-error">Invalid username or password. Please try again.</div>
+        <button class="btn-primary" onclick="doLogin()">Sign In</button>
+        <button class="btn-secondary" onclick="guestLogin()">Continue as Visitor (no login)</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ╔══════════════════════════════════╗ -->
+  <!-- ║         MAIN APP SHELL           ║ -->
+  <!-- ╚══════════════════════════════════╝ -->
+  <div id="app-shell" style="display:none; flex-direction:column; flex:1;">
+
+    <!-- Top Bar -->
+    <div id="topbar">
+      <div class="topbar-logo">
+        <span class="logo-icon">🌿</span>
+        <div>
+          <div class="logo-text">EcoMonitor Tunisia</div>
+          <div class="logo-sub">منصة الرصد البيئي</div>
+        </div>
+      </div>
+      <div class="topbar-spacer"></div>
+      <div class="live-badge"><span class="live-dot"></span>LIVE</div>
+      <div class="topbar-user">
+        <span class="user-name" id="user-display-name"></span>
+        <span class="user-role-badge" id="user-display-role"></span>
+        <button class="topbar-btn" onclick="doLogout()">Sign out</button>
+      </div>
+    </div>
+
+    <!-- Alert Banner -->
+    <div id="alert-banner" onclick="navigate('alerts')">
+      <span class="alert-pulse"></span>
+      <span id="alert-text">🔴 CRITICAL: AQI exceeded 400 μg/m³ near Mdhilla, Gafsa — Residents advised to stay indoors immediately</span>
+      <span class="alert-cta">View all alerts →</span>
+    </div>
+
+    <!-- Body -->
+    <div id="body">
+
+      <!-- Sidebar -->
+      <nav id="sidebar">
+        <span class="nav-section-label">Navigation</span>
+        <button class="nav-btn active" id="nav-map"       onclick="navigate('map')">      <span class="nav-icon">🗺️</span> Interactive Map</button>
+        <button class="nav-btn"        id="nav-dashboard" onclick="navigate('dashboard')"><span class="nav-icon">📊</span> Dashboard</button>
+        <button class="nav-btn"        id="nav-alerts"    onclick="navigate('alerts')">   <span class="nav-icon">🔔</span> Alert System</button>
+        <button class="nav-btn"        id="nav-stats"     onclick="navigate('stats')">    <span class="nav-icon">📈</span> Statistics</button>
+        <span class="nav-section-label">Learn</span>
+        <button class="nav-btn"        id="nav-education" onclick="navigate('education')"><span class="nav-icon">📚</span> Education</button>
+        <button class="nav-btn"        id="nav-mdhilla"   onclick="navigate('mdhilla')">  <span class="nav-icon">⚠️</span> Mdhilla Case</button>
+        <div class="sidebar-footer">EcoMonitor TN v1.0<br>© 2024 · 24 Governorates</div>
+      </nav>
+
+      <!-- Content -->
+      <div id="content">
+
+        <!-- ───────────────────────────────────────────────── -->
+        <!-- PAGE: MAP                                         -->
+        <!-- ───────────────────────────────────────────────── -->
+        <div id="page-map" class="page active">
+          <div class="page-header">
+            <div class="page-title">🗺️ Interactive Tunisia Map</div>
+            <div class="page-subtitle">Click a governorate to view its full environmental profile</div>
+          </div>
+
+          <div class="map-legend">
+            <span class="legend-item"><span class="legend-dot" style="background:rgba(34,197,94,.55)"></span>Good ≥75</span>
+            <span class="legend-item"><span class="legend-dot" style="background:rgba(234,179,8,.55)"></span>Moderate ≥50</span>
+            <span class="legend-item"><span class="legend-dot" style="background:rgba(249,115,22,.55)"></span>Concerning ≥30</span>
+            <span class="legend-item"><span class="legend-dot" style="background:rgba(239,68,68,.55)"></span>Critical &lt;30</span>
+          </div>
+
+          <div class="flex-row" style="align-items:flex-start">
+            <!-- Map -->
+            <div class="card" style="flex:0 0 auto; width:390px; padding:10px;">
+              <div id="map-grid"></div>
+            </div>
+
+            <!-- Profile -->
+            <div class="card" style="flex:1; min-width:0;" id="profile-panel">
+              <div class="placeholder">
+                <div style="font-size:36px">🗺️</div>
+                <div>Select a governorate on the map</div>
+                <div style="font-size:12px; color:var(--text-dim)">Click any cell to view environmental data</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ───────────────────────────────────────────────── -->
+        <!-- PAGE: DASHBOARD                                   -->
+        <!-- ───────────────────────────────────────────────── -->
+        <div id="page-dashboard" class="page">
+          <div class="page-header">
+            <div class="page-title">📊 Environmental Dashboard</div>
+            <div class="page-subtitle">National overview — real-time monitoring across all 24 governorates</div>
+          </div>
+
+          <div class="kpi-grid" id="kpi-grid"></div>
+
+          <div class="flex-row mb-16" style="align-items:flex-start">
+            <div class="card" style="flex:2">
+              <div class="card-title">Environmental Score — All Governorates</div>
+              <div class="chart-legend" id="dash-chart-legend">
+                <span class="chart-legend-item"><span class="chart-legend-dot" style="background:var(--green)"></span>Good ≥75</span>
+                <span class="chart-legend-item"><span class="chart-legend-dot" style="background:var(--yellow)"></span>Moderate ≥50</span>
+                <span class="chart-legend-item"><span class="chart-legend-dot" style="background:var(--orange)"></span>Concerning ≥30</span>
+                <span class="chart-legend-item"><span class="chart-legend-dot" style="background:var(--red)"></span>Critical &lt;30</span>
+              </div>
+              <div class="chart-container chart-lg">
+                <canvas id="chartDashNat" role="img" aria-label="Bar chart of environmental scores for all 24 Tunisian governorates, sorted from highest to lowest">Governorate environmental scores from 70 (Zaghouan, best) to 25 (Gafsa, worst).</canvas>
+              </div>
+            </div>
+            <div style="flex:1; display:flex; flex-direction:column; gap:14px;">
+              <div class="card">
+                <div class="card-title" style="color:var(--green)">🏆 Cleanest Governorates</div>
+                <div id="dash-top-clean" class="rank-list"></div>
+              </div>
+              <div class="card">
+                <div class="card-title" style="color:var(--red)">⚠ Most Polluted</div>
+                <div id="dash-top-poll" class="rank-list"></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="grid-2 mb-16">
+            <div class="card">
+              <div class="card-title">Metric Comparison (National Avg)</div>
+              <div class="chart-legend">
+                <span class="chart-legend-item"><span class="chart-legend-dot" style="background:#22c55e"></span>AQI</span>
+                <span class="chart-legend-item"><span class="chart-legend-dot" style="background:#0ea5e9"></span>Water</span>
+                <span class="chart-legend-item"><span class="chart-legend-dot" style="background:#14b8a6"></span>Soil</span>
+                <span class="chart-legend-item"><span class="chart-legend-dot" style="background:#eab308"></span>Waste</span>
+              </div>
+              <div class="chart-container chart-md">
+                <canvas id="chartDashRadar" role="img" aria-label="Radar chart of national average environmental metrics">National averages across air, water, soil, waste, and green coverage indicators.</canvas>
+              </div>
+            </div>
+            <div class="card">
+              <div class="card-title">Status Distribution</div>
+              <div class="chart-container chart-md">
+                <canvas id="chartDashDist" role="img" aria-label="Pie chart showing distribution of governorates by environmental status">Distribution showing critical, concerning, moderate, and good status categories.</canvas>
+              </div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-title">🔔 Active Environmental Alerts</div>
+            <div id="dash-alerts-list"></div>
+          </div>
+        </div>
+
+        <!-- ───────────────────────────────────────────────── -->
+        <!-- PAGE: ALERTS                                      -->
+        <!-- ───────────────────────────────────────────────── -->
+        <div id="page-alerts" class="page">
+          <div class="page-header">
+            <div class="page-title">🔔 Environmental Alert System</div>
+            <div class="page-subtitle">Real-time monitoring for air quality, water contamination, and environmental emergencies</div>
+          </div>
+
+          <div class="kpi-grid" style="grid-template-columns: repeat(3, 1fr);">
+            <div class="kpi" style="border-color:rgba(239,68,68,.3)">
+              <div class="kpi-label">Critical</div>
+              <div class="kpi-value" style="color:var(--red)" id="alert-count-crit">2</div>
+              <div class="kpi-sub">Active now — immediate action required</div>
+            </div>
+            <div class="kpi" style="border-color:rgba(249,115,22,.3)">
+              <div class="kpi-label">Warning</div>
+              <div class="kpi-value" style="color:var(--orange)" id="alert-count-warn">3</div>
+              <div class="kpi-sub">Active now — monitoring recommended</div>
+            </div>
+            <div class="kpi" style="border-color:rgba(14,165,233,.3)">
+              <div class="kpi-label">Info</div>
+              <div class="kpi-value" style="color:var(--blue)" id="alert-count-info">1</div>
+              <div class="kpi-sub">Active now — for awareness</div>
+            </div>
+          </div>
+
+          <div id="alerts-full-list"></div>
+        </div>
+
+        <!-- ───────────────────────────────────────────────── -->
+        <!-- PAGE: STATISTICS                                  -->
+        <!-- ───────────────────────────────────────────────── -->
+        <div id="page-stats" class="page">
+          <div class="page-header">
+            <div class="page-title">📈 Statistics Center</div>
+            <div class="page-subtitle">National rankings, comparisons, and environmental trends across Tunisia</div>
+          </div>
+
+          <div class="kpi-grid" id="stats-kpis"></div>
+
+          <div class="card mb-16">
+            <div class="card-title">National Comparison — All Governorates (Multi-Metric)</div>
+            <div class="chart-legend">
+              <span class="chart-legend-item"><span class="chart-legend-dot" style="background:#22c55e"></span>AQI Score</span>
+              <span class="chart-legend-item"><span class="chart-legend-dot" style="background:#0ea5e9"></span>Water Quality</span>
+              <span class="chart-legend-item"><span class="chart-legend-dot" style="background:#14b8a6"></span>Soil Quality</span>
+            </div>
+            <div class="chart-container chart-xl">
+              <canvas id="chartStatsMulti" role="img" aria-label="Grouped bar chart showing AQI, water, and soil scores for all 24 governorates">Multi-metric comparison of all 24 Tunisian governorates.</canvas>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-title">Full Rankings — All 24 Governorates</div>
+            <div style="overflow-x:auto">
+              <table class="eco-table">
+                <thead>
+                  <tr>
+                    <th>#</th>
+                    <th>Governorate</th>
+                    <th>Arabic</th>
+                    <th>Population</th>
+                    <th>Overall</th>
+                    <th>AQI</th>
+                    <th>Water</th>
+                    <th>Soil</th>
+                    <th>Pollution</th>
+                    <th>Waste</th>
+                    <th>Green</th>
+                    <th>Status</th>
+                  </tr>
+                </thead>
+                <tbody id="stats-table-body"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <!-- ───────────────────────────────────────────────── -->
+        <!-- PAGE: EDUCATION                                   -->
+        <!-- ───────────────────────────────────────────────── -->
+        <div id="page-education" class="page">
+          <div class="page-header">
+            <div class="page-title">📚 Environmental Education Center</div>
+            <div class="page-subtitle">Learn about the environmental challenges facing Tunisia and the world</div>
+          </div>
+
+          <div class="grid-auto mb-16" id="edu-grid"></div>
+
+          <div class="card-glass">
+            <div class="card-title" style="color:var(--yellow); font-size:16px;">💡 Did You Know?</div>
+            <div id="dyk-list"></div>
+          </div>
+        </div>
+
+        <!-- ───────────────────────────────────────────────── -->
+        <!-- PAGE: MDHILLA                                     -->
+        <!-- ───────────────────────────────────────────────── -->
+        <div id="page-mdhilla" class="page">
+
+          <div class="mdhilla-hero">
+            <div class="mdhilla-tag">⚠ ENVIRONMENTAL CASE STUDY — THE MOTIVATION BEHIND ECOMONITOR TUNISIA</div>
+            <div class="mdhilla-title">Mdhilla, Gafsa — Ground Zero of Industrial Pollution</div>
+            <div class="mdhilla-sub">A community living at the frontline of one of the worst environmental disasters in North African history. Decades of unregulated phosphate mining have devastated the air, water, and soil — and the health of thousands of Tunisian citizens who deserve better.</div>
+          </div>
+
+          <div class="kpi-grid" id="mdhilla-kpis"></div>
+
+          <div class="card mb-16">
+            <div class="card-title">🏭 Industrial Background</div>
+            <p style="font-size:13px; color:var(--text-muted); line-height:1.8; margin-bottom:12px">
+              Mdhilla is a small town in the Gafsa Governorate, located in southwestern Tunisia, sitting directly adjacent to one of the world's largest phosphate mining complexes operated by the <strong style="color:var(--text)">Compagnie des Phosphates de Gafsa (CPG)</strong>.
+            </p>
+            <p style="font-size:13px; color:var(--text-muted); line-height:1.8; margin-bottom:12px">
+              Tunisia possesses approximately <strong style="color:var(--text)">10% of the world's known phosphate reserves</strong>. The Gafsa phosphate basin, spanning over 80km, has been continuously mined since the 1890s. Processing facilities generate enormous quantities of toxic waste including phosphogypsum, heavy metals (cadmium, arsenic, lead), radioactive materials, and acidic effluents.
+            </p>
+            <p style="font-size:13px; color:var(--text-muted); line-height:1.8">
+              The phosphate industry employs over <strong style="color:var(--text)">10,000 people</strong> in the region — creating an acute tension between economic dependency and environmental devastation that defines the Mdhilla crisis.
+            </p>
+          </div>
+
+          <div class="grid-2 mb-16">
+            <div class="card">
+              <div class="card-title" style="color:var(--orange)">⚠ Environmental Challenges</div>
+              <ul class="sources-list" id="mdhilla-challenges"></ul>
+            </div>
+            <div class="card">
+              <div class="card-title" style="color:var(--purple)">🏥 Health Impact on Communities</div>
+              <ul class="sources-list" style="--orange: var(--purple)" id="mdhilla-health"></ul>
+            </div>
+          </div>
+
+          <div class="card mb-16">
+            <div class="card-title">Environmental Trends — Gafsa Governorate (2022–2023)</div>
+            <div class="chart-legend">
+              <span class="chart-legend-item"><span class="chart-legend-dot" style="background:#22c55e"></span>AQI Score</span>
+              <span class="chart-legend-item"><span class="chart-legend-dot" style="background:#0ea5e9"></span>Water Quality</span>
+              <span class="chart-legend-item"><span class="chart-legend-dot" style="background:#ef4444"></span>Pollution Level</span>
+            </div>
+            <div class="chart-container chart-md">
+              <canvas id="chartMdhilla" role="img" aria-label="Line chart showing environmental trends in Gafsa governorate over six quarters in 2022 and 2023">AQI and water scores remain critically low while pollution level remains critically high.</canvas>
+            </div>
+          </div>
+
+          <div class="card-glass">
+            <div class="card-title" style="color:var(--green); font-size:16px;">🌱 Path Forward — Recommendations</div>
+            <div id="mdhilla-recs"></div>
+            <div class="quote-block">
+              <div class="quote-text">"The people of Mdhilla have been breathing poison for generations. EcoMonitor Tunisia was born from their struggle — because every community deserves to know the quality of the air they breathe and the water they drink."</div>
+              <div class="quote-attr">— EcoMonitor Tunisia Project Mission</div>
+            </div>
+          </div>
+
+        </div><!-- /page-mdhilla -->
+
+      </div><!-- /content -->
+    </div><!-- /body -->
+  </div><!-- /app-shell -->
+
+</div><!-- /app -->
+
+<!-- ═══════════════════════════════════════════════════════════════════
+     JAVASCRIPT
+     ═══════════════════════════════════════════════════════════════════ -->
+<script>
+'use strict';
+
+/* ══════════════════════════════════════════════════════════════════
+   1. DATASET — All 24 Tunisian Governorates
+   ══════════════════════════════════════════════════════════════════ */
+const RAW_GOVS = [
+  // id, name, arabic, population, aqi, water, soil, pollution, waste, green, sus, row, col, description, pollutionSources, recommendations
+  ['jendouba','Jendouba','جندوبة',418090, 68,65,70,38,60,65,64, 0,0,
+    'Northernmost governorate. Dense forests and the ancient site of Bulla Regia. Deforestation and seasonal flooding are key concerns.',
+    ['Deforestation pressures','Flood-driven soil erosion','Rural agricultural runoff'],
+    ['Forest conservation zones','Erosion barrier construction','Sustainable logging regulation']],
+
+  ['beja','Béja','باجة',303694, 70,75,72,30,65,62,68, 0,1,
+    'Fertile agricultural north-west governorate. Tunisia\'s wheat belt with relatively low industrial footprint and good water resources.',
+    ['Pesticide runoff from wheat farms','Rural solid waste mismanagement'],
+    ['Integrated pest management programs','Rural recycling hubs','Organic farming incentives']],
+
+  ['manouba','Manouba','منوبة',384060, 55,62,58,55,68,40,57, 0,2,
+    'Mixed agricultural and residential area west of Tunis. Rapid suburban growth is straining environmental infrastructure.',
+    ['Uncontrolled periurban dumping','Pesticide runoff from farms','Construction pollution'],
+    ['Suburban waste collection upgrade','Urban green corridor planning','Composting centers']],
+
+  ['tunis','Tunis','تونس',1056247, 48,55,50,72,70,30,52, 0,3,
+    'Capital and largest city. Dense urban traffic and industrial zones make air quality a chronic issue. Green space is critically limited.',
+    ['Vehicle exhaust emissions (major)','Construction site dust','Industrial zone effluents'],
+    ['Expand metro & tram network','Green rooftop program','Strict vehicle emission standards']],
+
+  ['ariana','Ariana','أريانة',497282, 50,60,55,65,72,35,55, 0,4,
+    'Northern suburb of Tunis. Rapid urbanization driven by population growth stresses all environmental services.',
+    ['Dense traffic corridors','Informal waste dumping sites','Urban heat island effect'],
+    ['Urban green corridors','Smart waste collection systems','Public transport expansion']],
+
+  ['nabeul','Nabeul','نابل',787920, 65,70,68,45,72,50,64, 0,5,
+    'Coastal governorate known for tourism, ceramics, and the Cap Bon peninsula. Seasonal population surges stress waste systems.',
+    ['Tourism-generated coastal waste','Ceramic industry dust and chemicals','Coastal erosion from construction'],
+    ['Eco-tourism certification program','Sustainable ceramics technology','Beach cleanup and management']],
+
+  ['kef','Kef','الكاف',259025, 75,72,70,28,62,60,67, 1,0,
+    'Highland governorate with clean air and sparse population. Good environmental baseline but phosphate transport dust is a concern.',
+    ['Phosphate transport road dust','Agricultural stubble burn-offs'],
+    ['Dust suppression on transport roads','Agricultural burn-off ban enforcement']],
+
+  ['bizerte','Bizerte','بنزرت',568219, 55,58,52,65,68,42,55, 1,1,
+    'Northern port city with heavy steel industry. Lake Bizerte is at serious ecological risk from industrial and urban discharges.',
+    ['El Fouladh steel complex emissions','Lake Bizerte eutrophication','Port and maritime fuel spills'],
+    ['Steel plant modernisation and scrubbers','Lake Bizerte restoration program','Strict maritime pollution controls']],
+
+  ['zaghouan','Zaghouan','زغوان',185125, 72,80,75,35,70,60,70, 1,2,
+    'Green mountain governorate. Tunisia\'s primary freshwater source. The Roman aqueduct still supplies Tunis. Largely protected landscape.',
+    ['Quarrying operations near watersheds','Deforestation pressure on slopes'],
+    ['Strict quarrying exclusion zones','Reforestation and watershed protection']],
+
+  ['ben_arous','Ben Arous','بن عروس',700004, 42,50,45,78,65,25,44, 1,3,
+    'Industrial hub immediately south of Tunis. Home to major factories producing textiles, food, and chemicals. High pollution burden.',
+    ['Industrial zone effluents (multiple sectors)','Chemical plants near residential areas','Heavy truck traffic pollution'],
+    ['Industrial waste treatment mandate','Emission scrubbers on factories','Buffer green zones between zones and homes']],
+
+  ['siliana','Siliana','سليانة',238532, 74,70,68,32,60,58,64, 2,0,
+    'Mountainous interior governorate. Low pollution from industry but fragile agricultural ecosystem threatened by overgrazing and erosion.',
+    ['Overgrazing degrading pasturelands','Soil erosion on steep slopes'],
+    ['Controlled grazing zone regulations','Agricultural terracing projects']],
+
+  ['kairouan','Kairouan','القيروان',570559, 58,50,55,60,62,32,52, 3,2,
+    'Historical inland city and religious capital. Water scarcity and intensive agriculture are the dominant environmental pressures.',
+    ['Agricultural chemical overuse','Water overextraction from aquifers'],
+    ['Drip irrigation subsidies','Wastewater treatment and reuse program']],
+
+  ['kasserine','Kasserine','القصرين',439243, 55,48,50,65,55,38,48, 4,1,
+    'Border governorate with significant phosphate and forestry activity. High unemployment drives informal resource extraction.',
+    ['Phosphate processing dust','Illegal logging in Chaâmbi National Park','Industrial waste mismanagement'],
+    ['Green economy transition jobs','Phosphate site remediation','Forest warden program expansion']],
+
+  ['sousse','Sousse','سوسة',674971, 52,58,50,68,74,38,55, 3,4,
+    'Major coastal city and Tunisia\'s second tourism destination. Seasonal population triples; waste and water systems under severe strain.',
+    ['Tourism-generated coastal waste','Coastal construction encroachment','Inadequate peak-season waste collection'],
+    ['Wastewater plant capacity upgrade','Eco-hotel certification program','Plastic-free beach initiative']],
+
+  ['monastir','Monastir','المنستير',546843, 55,60,55,62,76,40,57, 4,4,
+    'Coastal governorate with high tourism density and textile industries. Textile dye discharge is a notable water quality concern.',
+    ['Textile dye wastewater discharge','Airport and aviation emissions','Tourism season waste overload'],
+    ['Industrial dye treatment plants','Clean energy airport transition','Extended beach management programs']],
+
+  ['mahdia','Mahdia','المهدية',400835, 62,65,60,52,70,45,60, 5,4,
+    'Coastal and fishing-focused governorate. Moderate environmental pressure from fishing waste and incremental coastal construction.',
+    ['Fishing waste and discards','Coastal development encroachment'],
+    ['Sustainable fishing quota system','Marine protected area creation']],
+
+  ['sidi_bouzid','Sidi Bouzid','سيدي بوزيد',434831, 60,45,52,58,55,30,47, 4,2,
+    'Agricultural heartland of Tunisia. Groundwater depletion from intensive irrigation is a critical and accelerating threat.',
+    ['Pesticide and fertiliser overuse','Groundwater overextraction for agriculture'],
+    ['Water pricing reform to reduce waste','Drought-resistant crop introduction program']],
+
+  ['sfax','Sfax','صفاقس',955421, 38,40,35,85,60,18,38, 5,3,
+    'Tunisia\'s second largest city and industrial capital. One of the most polluted governorates with a massive industrial zone and oil refinery.',
+    ['Chemical manufacturing effluents (major)','Oil refinery emissions and spills','Port petroleum contamination','Phosphate processing waste'],
+    ['Industrial pollution levy for cleanup fund','Green city master plan for buffer zones','Port emission monitoring system','Alternative energy transition incentives']],
+
+  ['gafsa','Gafsa','قفصة',341776, 22,28,20,92,42,12,24, 5,1,
+    'Phosphate mining capital of Tunisia and home to Mdhilla — one of the most environmentally degraded regions in North Africa. The phosphate industry employs thousands but has caused catastrophic environmental damage.',
+    ['Open-pit phosphate mining dust (critical)','CPG chemical processing plants','Phosphogypsum waste dump leaching','Groundwater contamination with heavy metals','Wadi Bayech river contamination'],
+    ['Mandatory phosphogypsum containment and lining','Community health screening and compensation fund','Real-time air and water quality monitoring','Solar energy economic transition program','Mine site rehabilitation fund']],
+
+  ['tozeur','Tozeur','توزر',108852, 65,38,45,48,55,20,44, 6,1,
+    'Desert oasis governorate. Tourism and traditional oasis palm agriculture are under severe stress from climate change and groundwater depletion.',
+    ['Tourism overexploitation of oases','Oasis water table depletion','Sand encroachment from desertification'],
+    ['Oasis ecosystem protection law','Sustainable tourism carrying capacity limits','Sand barrier planting with native species']],
+
+  ['kebili','Kebili','قبلي',154028, 70,35,48,42,52,18,42, 6,2,
+    'Saharan governorate. Extreme heat and accelerating desertification are existential threats. Fossil groundwater is being rapidly depleted.',
+    ['Desertification expansion','Fossil groundwater overextraction','Extreme heat events increasing in frequency'],
+    ['Solar desalination plant investment','Anti-desertification planting campaigns','Conservation agriculture promotion']],
+
+  ['gabes','Gabès','قابس',374300, 25,30,22,90,48,14,26, 6,3,
+    'Coastal industrial city with one of the worst pollution records in the Mediterranean. The SIAPE chemical complex has devastated the unique Gulf of Gabès marine ecosystem, once among the richest in the world.',
+    ['SIAPE chemical complex sea discharges (critical)','Phosphogypsum dumped directly at sea','SO₂ and acid rain from industrial chimneys','Heavy metal contamination of marine life'],
+    ['SIAPE emission controls and sea discharge ban','Phosphogypsum land-based containment','Marine protected park in Gulf of Gabès','Community health compensation fund']],
+
+  ['medenine','Médenine','مدنين',594008, 58,45,50,55,60,25,47, 7,3,
+    'Southern coastal governorate incorporating Djerba island and the Libyan border region. Tourism and aridity are the dominant stressors.',
+    ['Tourism-generated waste on Djerba island','Vehicle emissions on tourist corridors','Coastal construction damaging ecosystems'],
+    ['Djerba plastic-free zone initiative','Renewable energy for tourism sector','Coastal ecosystem protection law']],
+
+  ['tataouine','Tataouine','تطاوين',151781, 72,32,55,38,50,10,43, 8,3,
+    'Southernmost governorate. Pristine Saharan landscape and ancient ksour architecture, but facing extreme water stress and oil exploration.',
+    ['Oil exploration and drilling dust','Critical water scarcity and aquifer depletion'],
+    ['Oil industry environmental regulation','Rainwater harvesting systems','Desert solar farm development']],
+];
+
+// Build governorate objects
+const GOVS = RAW_GOVS.map(d => {
+  const [id,name,ar,pop,aqi,water,soil,poll,waste,green,sus,row,col,desc,...rest] = d;
+  const sources = rest[0], recs = rest[1];
+  const overall = Math.round((aqi + water + soil + (100-poll) + waste + green + sus) / 7);
+  const status  = overall >= 75 ? 'good' : overall >= 50 ? 'mod' : overall >= 30 ? 'concern' : 'crit';
+  return {id,name,ar,pop,aqi,water,soil,poll,waste,green,sus,row,col,desc,sources,recs,overall,status};
+});
+
+// Sorted copies
+const GOVS_BY_RANK    = [...GOVS].sort((a,b) => b.overall - a.overall);
+const GOVS_BY_RANK_ASC = [...GOVS].sort((a,b) => a.overall - b.overall);
+
+/* ── Alerts ────────────────────────────────────────────────────── */
+const ALERTS = [
+  {sev:'critical',title:'CRITICAL: Air Quality Alert — Gafsa',
+   msg:'AQI has exceeded 400 μg/m³ near Mdhilla phosphate complex. Residents are advised to stay indoors and avoid outdoor activity.',
+   gov:'Gafsa', time:'2024-01-15  08:30'},
+  {sev:'critical',title:'CRITICAL: Sea Pollution — Gabès',
+   msg:'Chemical spill detected in Gulf of Gabès near SIAPE complex. Marine life at severe risk. Fishing banned in affected zone.',
+   gov:'Gabès', time:'2024-01-14  22:15'},
+  {sev:'warning',title:'WARNING: Water Contamination — Sfax',
+   msg:'Phosphate leachate detected in coastal groundwater samples. Residents advised to avoid well water in southern districts.',
+   gov:'Sfax', time:'2024-01-13  11:00'},
+  {sev:'warning',title:'WARNING: Dust Storm — Tozeur',
+   msg:'Severe sandstorm reducing visibility to under 200m. PM10 at 850 μg/m³ — 17× WHO limit. All outdoor activity suspended.',
+   gov:'Tozeur', time:'2024-01-12  14:45'},
+  {sev:'warning',title:'WARNING: Drought Alert — Sidi Bouzid',
+   msg:'Groundwater levels are 35% below seasonal average. Mandatory agricultural water restrictions now in effect.',
+   gov:'Sidi Bouzid', time:'2024-01-10  07:30'},
+  {sev:'info',title:'INFO: Lake Bizerte Monitoring Update',
+   msg:'Algae bloom detected on eastern shore. APAL is conducting emergency water quality assessments. No drinking water risk at this time.',
+   gov:'Bizerte', time:'2024-01-11  09:00'},
+];
+
+/* ── Users ─────────────────────────────────────────────────────── */
+const USERS = {
+  visitor:    {pass:'visitor123',    role:'Visitor'},
+  chercheur:  {pass:'recherche456',  role:'Researcher'},
+  admin:      {pass:'ecomonitor789', role:'Administrator'},
+};
+
+/* ══════════════════════════════════════════════════════════════════
+   2. HELPERS
+   ══════════════════════════════════════════════════════════════════ */
+function scoreColor(v) {
+  if (v >= 75) return '#22c55e';
+  if (v >= 50) return '#eab308';
+  if (v >= 30) return '#f97316';
+  return '#ef4444';
+}
+function statusLabel(v) {
+  if (v >= 75) return 'Good';
+  if (v >= 50) return 'Moderate';
+  if (v >= 30) return 'Concerning';
+  return 'Critical';
+}
+function badgeClass(v) {
+  if (v >= 75) return 'badge-good';
+  if (v >= 50) return 'badge-mod';
+  if (v >= 30) return 'badge-concern';
+  return 'badge-crit';
+}
+function avg(arr, key) {
+  return Math.round(arr.reduce((s,g) => s + g[key], 0) / arr.length);
+}
+function fmt(n) { return n.toLocaleString('en-US'); }
+
+function metricBar(label, val, invert = false) {
+  const rating = invert ? 100 - val : val;
+  const col    = scoreColor(rating);
+  return `
+    <div class="metric-row">
+      <span class="metric-label">${label}</span>
+      <div class="metric-bar-bg">
+        <div class="metric-bar" style="width:${val}%; background:${col};"></div>
+      </div>
+      <span class="metric-val" style="color:${col}">${val}</span>
+    </div>`;
+}
+
+/* ══════════════════════════════════════════════════════════════════
+   3. AUTH
+   ══════════════════════════════════════════════════════════════════ */
+let currentUser = null;
+
+function doLogin() {
+  const u = document.getElementById('login-user').value.trim().toLowerCase();
+  const p = document.getElementById('login-pass').value;
+  const err = document.getElementById('login-error');
+  if (USERS[u] && USERS[u].pass === p) {
+    currentUser = { name: u.charAt(0).toUpperCase() + u.slice(1), role: USERS[u].role };
+    err.style.display = 'none';
+    launchApp();
+  } else {
+    err.style.display = 'block';
+    document.getElementById('login-pass').value = '';
+  }
+}
+function guestLogin() {
+  currentUser = { name: 'Visitor', role: 'Visitor' };
+  launchApp();
+}
+function doLogout() {
+  currentUser = null;
+  document.getElementById('page-login').style.display = 'flex';
+  document.getElementById('app-shell').style.display  = 'none';
+  document.getElementById('login-user').value = '';
+  document.getElementById('login-pass').value = '';
+}
+function launchApp() {
+  document.getElementById('page-login').style.display = 'none';
+  document.getElementById('app-shell').style.display  = 'flex';
+  document.getElementById('user-display-name').textContent = currentUser.name;
+  document.getElementById('user-display-role').textContent = currentUser.role;
+  buildAllPages();
+  navigate('map');
+}
+
+document.getElementById('login-pass').addEventListener('keydown', e => {
+  if (e.key === 'Enter') doLogin();
+});
+
+/* ══════════════════════════════════════════════════════════════════
+   4. NAVIGATION
+   ══════════════════════════════════════════════════════════════════ */
+const PAGE_IDS = ['map','dashboard','alerts','stats','education','mdhilla'];
+
+function navigate(page) {
+  // Update nav buttons
+  PAGE_IDS.forEach(id => {
+    const btn = document.getElementById('nav-' + id);
+    if (btn) btn.classList.toggle('active', id === page);
+  });
+  // Show page
+  document.querySelectorAll('#content > .page').forEach(p => p.classList.remove('active'));
+  const el = document.getElementById('page-' + page);
+  if (el) el.classList.add('active');
+}
+
+/* ══════════════════════════════════════════════════════════════════
+   5. MAP PAGE
+   ══════════════════════════════════════════════════════════════════ */
+function buildMap() {
+  const grid = document.getElementById('map-grid');
+  // Build cell lookup
+  const cellMap = {};
+  GOVS.forEach(g => { cellMap[`${g.row}-${g.col}`] = g; });
+
+  let html = '';
+  for (let r = 0; r <= 8; r++) {
+    for (let c = 0; c <= 5; c++) {
+      const g = cellMap[`${r}-${c}`];
+      if (g) {
+        const short = g.name.length > 9 ? g.name.slice(0, 8) + '…' : g.name;
+        html += `<div class="gov-cell status-${g.status}" id="cell-${g.id}"
+          onclick="selectGov('${g.id}')"
+          title="${g.name} (${g.ar}) — ${statusLabel(g.overall)} · Score: ${g.overall}/100">
+          <span class="gov-name">${short}</span>
+          <span class="gov-score">${g.overall}</span>
+        </div>`;
+      } else {
+        html += `<div></div>`;
+      }
+    }
+  }
+  grid.innerHTML = html;
+}
+
+let profileChart = null;
+
+function selectGov(id) {
+  // Highlight cell
+  document.querySelectorAll('.gov-cell').forEach(c => c.classList.remove('selected'));
+  const cell = document.getElementById('cell-' + id);
+  if (cell) cell.classList.add('selected');
+
+  const g = GOVS.find(x => x.id === id);
+  if (!g) return;
+
+  const col = scoreColor(g.overall);
+  const panel = document.getElementById('profile-panel');
+
+  panel.innerHTML = `
+    <div class="profile-header">
+      <div>
+        <div class="profile-name">${g.name}</div>
+        <div class="profile-arabic">${g.ar}</div>
+      </div>
+      <div class="profile-rating" style="background:${col}20; border:1px solid ${col}40;">
+        <div class="profile-rating-val" style="color:${col}">${g.overall}</div>
+        <div class="profile-rating-lbl" style="color:${col}">${statusLabel(g.overall)}</div>
+      </div>
+    </div>
+    <div class="profile-pop">Population: ${fmt(g.pop)} &nbsp;|&nbsp; Region score: ${g.overall}/100</div>
+    <div class="profile-desc">${g.desc}</div>
+
+    <div class="metrics-title">Environmental Indicators</div>
+    ${metricBar('Air Quality (AQI)', g.aqi)}
+    ${metricBar('Water Quality',     g.water)}
+    ${metricBar('Soil Quality',      g.soil)}
+    ${metricBar('Pollution Level',   g.poll, true)}
+    ${metricBar('Waste Management',  g.waste)}
+    ${metricBar('Green Coverage',    g.green)}
+    ${metricBar('Sustainability',     g.sus)}
+
+    <hr class="divider" style="margin-top:16px">
+
+    <div style="display:flex; gap:16px; margin-top:16px;">
+      <div style="flex:1">
+        <div class="metrics-title" style="color:var(--orange);">⚠ Pollution Sources</div>
+        <ul class="sources-list">
+          ${g.sources.map(s => `<li>${s}</li>`).join('')}
+        </ul>
+      </div>
+      <div style="flex:1">
+        <div class="metrics-title" style="color:var(--green);">✅ Recommendations</div>
+        <ul class="recs-list">
+          ${g.recs.map(r => `<li>${r}</li>`).join('')}
+        </ul>
+      </div>
+    </div>
+
+    <hr class="divider">
+    <div class="metrics-title">Historical Trend (2022–2023)</div>
+    <div class="chart-legend">
+      <span class="chart-legend-item"><span class="chart-legend-dot" style="background:#22c55e"></span>AQI</span>
+      <span class="chart-legend-item"><span class="chart-legend-dot" style="background:#0ea5e9"></span>Water</span>
+      <span class="chart-legend-item"><span class="chart-legend-dot" style="background:#ef4444"></span>Pollution</span>
+    </div>
+    <div class="chart-container chart-sm" style="margin-top:4px">
+      <canvas id="profileChart" role="img" aria-label="Line chart of environmental trends for ${g.name}">Historical environmental trend data for ${g.name}.</canvas>
+    </div>`;
+
+  // Build profile trend chart
+  if (profileChart) { profileChart.destroy(); profileChart = null; }
+  const quarters = ['2022-Q3','2022-Q4','2023-Q1','2023-Q2','2023-Q3','2023-Q4'];
+  const aqiData   = quarters.map((_, i) => Math.max(5, Math.round(g.aqi   - 4 + i * 0.5 + (Math.random()*6-3))));
+  const waterData = quarters.map((_, i) => Math.max(5, Math.round(g.water - 3 + i * 0.4 + (Math.random()*5-2.5))));
+  const pollData  = quarters.map((_, i) => Math.min(99,Math.round(g.poll  + 2 - i * 0.4 + (Math.random()*4-2))));
+
+  profileChart = new Chart(document.getElementById('profileChart').getContext('2d'), {
+    type: 'line',
+    data: {
+      labels: quarters,
+      datasets: [
+        {label:'AQI',   data: aqiData,   borderColor:'#22c55e', backgroundColor:'transparent', borderWidth:2, tension:.35, pointRadius:3},
+        {label:'Water', data: waterData, borderColor:'#0ea5e9', backgroundColor:'transparent', borderWidth:2, tension:.35, pointRadius:3},
+        {label:'Pollution', data: pollData, borderColor:'#ef4444', backgroundColor:'transparent', borderWidth:2, tension:.35, pointRadius:3, borderDash:[4,3]},
+      ]
+    },
+    options: {
+      responsive: true, maintainAspectRatio: false,
+      plugins: { legend: {display:false} },
+      scales: {
+        x: { ticks:{color:'#5e8aaa',font:{size:10}}, grid:{color:'#1a3048'} },
+        y: { min:0, max:100, ticks:{color:'#5e8aaa',font:{size:10}}, grid:{color:'#1a3048'} }
+      }
+    }
+  });
+}
+
+/* ══════════════════════════════════════════════════════════════════
+   6. DASHBOARD PAGE
+   ══════════════════════════════════════════════════════════════════ */
+let chartDashNat = null, chartDashRadar = null, chartDashDist = null;
+
+function buildDashboard() {
+  // KPIs
+  const critical = GOVS.filter(g => g.overall < 30).length;
+  const good     = GOVS.filter(g => g.overall >= 75).length;
+  const avgAqi   = avg(GOVS, 'aqi');
+  const avgWater = avg(GOVS, 'water');
+  const avgOv    = avg(GOVS, 'overall');
+
+  const kpis = [
+    {label:'National AQI Avg',   val: avgAqi,        suffix:'',     sub:'Air quality index score',       col: scoreColor(avgAqi)},
+    {label:'Water Quality Avg',  val: avgWater,       suffix:'',     sub:'National water score',          col: scoreColor(avgWater)},
+    {label:'Overall Health',     val: avgOv,          suffix:'/100', sub:'National sustainability score', col: scoreColor(avgOv)},
+    {label:'Critical Zones',     val: critical,       suffix:'',     sub:'Governorates requiring urgent action', col:'#ef4444'},
+    {label:'Healthy Zones',      val: good,           suffix:'',     sub:'Governorates with good status', col:'#22c55e'},
+    {label:'Active Alerts',      val: ALERTS.length,  suffix:'',     sub:'Environmental alerts today',    col:'#f97316'},
+  ];
+  document.getElementById('kpi-grid').innerHTML = kpis.map(k =>
+    `<div class="kpi"><div class="kpi-label">${k.label}</div>
+     <div class="kpi-value" style="color:${k.col}">${k.val}${k.suffix}</div>
+     <div class="kpi-sub">${k.sub}</div></div>`
+  ).join('');
+
+  // Top 5 clean / polluted
+  const mkRankItem = (g, i) =>
+    `<div class="rank-item">
+      <span class="rank-num">${i+1}</span>
+      <span class="rank-name">${g.name}</span>
+      <span class="rank-score" style="color:${scoreColor(g.overall)}">${g.overall}</span>
+    </div>`;
+  document.getElementById('dash-top-clean').innerHTML = GOVS_BY_RANK.slice(0,5).map(mkRankItem).join('');
+  document.getElementById('dash-top-poll').innerHTML  = GOVS_BY_RANK_ASC.slice(0,5).map(mkRankItem).join('');
+
+  // Alerts preview
+  document.getElementById('dash-alerts-list').innerHTML = ALERTS.map(a => {
+    const col  = a.sev==='critical' ? '#ef4444' : a.sev==='warning' ? '#f97316' : '#0ea5e9';
+    const icon = a.sev==='critical' ? '🔴' : a.sev==='warning' ? '🟡' : '🔵';
+    return `<div style="display:flex;align-items:flex-start;gap:12px;padding:10px 0;border-bottom:1px solid var(--border)">
+      <span style="font-size:14px;margin-top:1px">${icon}</span>
+      <div style="flex:1">
+        <div style="font-size:13px;font-weight:600;color:${col};margin-bottom:2px">${a.title}</div>
+        <div style="font-size:11px;color:var(--text-muted)">${a.gov} &nbsp;·&nbsp; ${a.time}</div>
+      </div>
+    </div>`;
+  }).join('');
+
+  // National bar chart
+  if (chartDashNat) chartDashNat.destroy();
+  chartDashNat = new Chart(document.getElementById('chartDashNat').getContext('2d'), {
+    type: 'bar',
+    data: {
+      labels: GOVS_BY_RANK.map(g => g.name),
+      datasets: [{
+        label: 'Overall Score',
+        data:  GOVS_BY_RANK.map(g => g.overall),
+        backgroundColor: GOVS_BY_RANK.map(g => scoreColor(g.overall) + 'bb'),
+        borderColor:     GOVS_BY_RANK.map(g => scoreColor(g.overall)),
+        borderWidth: 1,
+        borderRadius: 4,
+      }]
+    },
+    options: {
+      responsive: true, maintainAspectRatio: false,
+      plugins: { legend: {display:false}, tooltip: { callbacks: { label: ctx => `Score: ${ctx.raw}/100 — ${statusLabel(ctx.raw)}` } } },
+      scales: {
+        x: { ticks:{color:'#5e8aaa',font:{size:10},maxRotation:45}, grid:{color:'#1a3048'} },
+        y: { min:0, max:100, ticks:{color:'#5e8aaa',font:{size:11}}, grid:{color:'#1a3048'} }
+      }
+    }
+  });
+
+  // Radar chart
+  if (chartDashRadar) chartDashRadar.destroy();
+  chartDashRadar = new Chart(document.getElementById('chartDashRadar').getContext('2d'), {
+    type: 'radar',
+    data: {
+      labels: ['AQI','Water','Soil','Waste Mgmt','Green Cover','Sustainability'],
+      datasets: [{
+        label: 'National Avg',
+        data: [avg(GOVS,'aqi'), avg(GOVS,'water'), avg(GOVS,'soil'), avg(GOVS,'waste'), avg(GOVS,'green'), avg(GOVS,'sus')],
+        backgroundColor: 'rgba(14,165,233,0.12)',
+        borderColor: '#0ea5e9',
+        borderWidth: 2,
+        pointBackgroundColor: '#0ea5e9',
+        pointRadius: 4,
+      }]
+    },
+    options: {
+      responsive: true, maintainAspectRatio: false,
+      plugins: { legend: {display:false} },
+      scales: { r: {
+        min:0, max:100,
+        ticks: {color:'#5e8aaa', font:{size:9}, backdropColor:'transparent'},
+        grid:  {color:'#1a3048'},
+        pointLabels: {color:'#5e8aaa', font:{size:11}},
+        angleLines: {color:'#1a3048'},
+      }}
+    }
+  });
+
+  // Pie: status distribution
+  const counts = {good:0, mod:0, concern:0, crit:0};
+  GOVS.forEach(g => counts[g.status]++);
+  if (chartDashDist) chartDashDist.destroy();
+  chartDashDist = new Chart(document.getElementById('chartDashDist').getContext('2d'), {
+    type: 'doughnut',
+    data: {
+      labels: ['Good','Moderate','Concerning','Critical'],
+      datasets: [{
+        data: [counts.good, counts.mod, counts.concern, counts.crit],
+        backgroundColor: ['#22c55ebb','#eab308bb','#f97316bb','#ef4444bb'],
+        borderColor:     ['#22c55e','#eab308','#f97316','#ef4444'],
+        borderWidth: 2,
+        hoverOffset: 8,
+      }]
+    },
+    options: {
+      responsive: true, maintainAspectRatio: false,
+      cutout: '62%',
+      plugins: {
+        legend: {display:false},
+        tooltip: { callbacks: { label: ctx => `${ctx.label}: ${ctx.raw} governorate${ctx.raw>1?'s':''}` }}
+      }
+    }
+  });
+}
+
+/* ══════════════════════════════════════════════════════════════════
+   7. ALERTS PAGE
+   ══════════════════════════════════════════════════════════════════ */
+function buildAlerts() {
+  let crit=0, warn=0, info=0;
+  ALERTS.forEach(a => { if(a.sev==='critical') crit++; else if(a.sev==='warning') warn++; else info++; });
+  document.getElementById('alert-count-crit').textContent = crit;
+  document.getElementById('alert-count-warn').textContent = warn;
+  document.getElementById('alert-count-info').textContent = info;
+
+  document.getElementById('alerts-full-list').innerHTML = ALERTS.map(a => {
+    const col  = a.sev==='critical' ? '#ef4444' : a.sev==='warning' ? '#f97316' : '#0ea5e9';
+    const icon = a.sev==='critical' ? '🔴' : a.sev==='warning' ? '🟡' : '🔵';
+    return `<div class="alert-item alert-${a.sev}">
+      <span class="alert-sev-icon">${icon}</span>
+      <div style="flex:1">
+        <div class="alert-title" style="color:${col}">${a.title}</div>
+        <div class="alert-msg">${a.msg}</div>
+        <div class="alert-meta">${a.gov} &nbsp;·&nbsp; ${a.time}</div>
+      </div>
+      <span class="alert-tag" style="color:${col};border-color:${col}40">${a.sev.toUpperCase()}</span>
+    </div>`;
+  }).join('');
+}
+
+/* ══════════════════════════════════════════════════════════════════
+   8. STATISTICS PAGE
+   ══════════════════════════════════════════════════════════════════ */
+let chartStatsMulti = null;
+
+function buildStats() {
+  // KPI row
+  const avgPoll = avg(GOVS, 'poll');
+  const statsKpis = [
+    {label:'Best Score',   val: GOVS_BY_RANK[0].overall+'/100',    sub: GOVS_BY_RANK[0].name,         col: scoreColor(GOVS_BY_RANK[0].overall)},
+    {label:'Worst Score',  val: GOVS_BY_RANK_ASC[0].overall+'/100', sub: GOVS_BY_RANK_ASC[0].name,    col: scoreColor(GOVS_BY_RANK_ASC[0].overall)},
+    {label:'Avg Pollution',val: avgPoll+'%',                        sub: 'National average',           col: scoreColor(100-avgPoll)},
+    {label:'Avg Overall',  val: avg(GOVS,'overall')+'/100',         sub: 'National sustainability avg', col: scoreColor(avg(GOVS,'overall'))},
+  ];
+  document.getElementById('stats-kpis').innerHTML = statsKpis.map(k =>
+    `<div class="kpi"><div class="kpi-label">${k.label}</div>
+     <div class="kpi-value" style="color:${k.col}">${k.val}</div>
+     <div class="kpi-sub">${k.sub}</div></div>`
+  ).join('');
+
+  // Multi-metric chart
+  if (chartStatsMulti) chartStatsMulti.destroy();
+  chartStatsMulti = new Chart(document.getElementById('chartStatsMulti').getContext('2d'), {
+    type: 'bar',
+    data: {
+      labels: GOVS_BY_RANK.map(g => g.name),
+      datasets: [
+        {label:'AQI',   data: GOVS_BY_RANK.map(g=>g.aqi),   backgroundColor:'#22c55e99', borderColor:'#22c55e', borderWidth:1},
+        {label:'Water', data: GOVS_BY_RANK.map(g=>g.water), backgroundColor:'#0ea5e999', borderColor:'#0ea5e9', borderWidth:1},
+        {label:'Soil',  data: GOVS_BY_RANK.map(g=>g.soil),  backgroundColor:'#14b8a699', borderColor:'#14b8a6', borderWidth:1},
+      ]
+    },
+    options: {
+      responsive: true, maintainAspectRatio: false,
+      plugins: { legend:{display:false}, tooltip:{mode:'index',intersect:false} },
+      scales: {
+        x: { ticks:{color:'#5e8aaa',font:{size:10},maxRotation:45}, grid:{color:'#1a3048'} },
+        y: { min:0, max:100, ticks:{color:'#5e8aaa',font:{size:11}}, grid:{color:'#1a3048'} }
+      }
+    }
+  });
+
+  // Table
+  document.getElementById('stats-table-body').innerHTML = GOVS_BY_RANK.map((g, i) =>
+    `<tr>
+      <td>${i+1}</td>
+      <td style="color:var(--text);font-weight:600">${g.name}</td>
+      <td style="color:var(--text-muted);font-size:12px">${g.ar}</td>
+      <td style="color:var(--text-muted)">${fmt(g.pop)}</td>
+      <td style="color:${scoreColor(g.overall)};font-weight:800">${g.overall}</td>
+      <td>${g.aqi}</td>
+      <td>${g.water}</td>
+      <td>${g.soil}</td>
+      <td style="color:${scoreColor(100-g.poll)}">${g.poll}</td>
+      <td>${g.waste}</td>
+      <td>${g.green}</td>
+      <td><span class="badge ${badgeClass(g.overall)}">${statusLabel(g.overall)}</span></td>
+    </tr>`
+  ).join('');
+}
+
+/* ══════════════════════════════════════════════════════════════════
+   9. EDUCATION PAGE
+   ══════════════════════════════════════════════════════════════════ */
+const EDU_TOPICS = [
+  {icon:'🌡️', title:'Climate Change & Global Warming', color:'#ef4444',
+   body:`Climate change refers to long-term shifts in global temperatures and weather patterns. Since the 1800s, human activities — primarily burning fossil fuels — have been the main driver. The Mediterranean region is warming <strong>20% faster</strong> than the global average, threatening Tunisia's agriculture, water resources, and coastal communities through sea level rise and increasingly severe droughts.`},
+  {icon:'💨', title:'Air Pollution & Particulate Matter', color:'#f97316',
+   body:`Air pollution occurs when harmful substances are introduced into Earth's atmosphere. Key pollutants include PM2.5, PM10, NO₂, SO₂, CO, and ozone. In Tunisia, industrial zones in <strong>Gafsa, Gabès, and Sfax</strong> produce dangerous particulate levels that cause respiratory disease, cardiovascular problems, and cancer in nearby communities — often exceeding WHO limits by 10-20x.`},
+  {icon:'💧', title:'Water Pollution & Scarcity', color:'#0ea5e9',
+   body:`Tunisia is among the <strong>33 most water-stressed countries in the world</strong>, with only 450m³ per capita annually — well below the 1,000m³ water poverty threshold. Industrial effluents, agricultural pesticide runoff, and inadequate wastewater treatment contaminate groundwater. The Gulf of Gabès has been severely degraded by decades of phosphate processing discharges.`},
+  {icon:'♻️', title:'Waste Management & Recycling', color:'#22c55e',
+   body:`Tunisia generates approximately <strong>2.7 million tonnes</strong> of solid waste annually. Only about 11% is recycled, with the remainder sent to landfills or illegally dumped. The Reduce→Reuse→Recycle→Recover hierarchy must become national policy. Improved waste infrastructure, especially in industrial zones and tourist areas, is urgently needed to prevent further land and sea contamination.`},
+  {icon:'🌱', title:'Sustainable Development Goals', color:'#14b8a6',
+   body:`Sustainable development meets present needs without compromising future generations (Brundtland, 1987). Tunisia's National Strategy targets: <strong>30% renewable energy by 2030</strong>, a 41% reduction in greenhouse gas emissions, and expansion of protected natural areas. Transitioning phosphate-dependent communities like Gafsa to solar and tourism economies is a national strategic priority.`},
+  {icon:'🏭', title:'Industrial Pollution & Remediation', color:'#a855f7',
+   body:`Tunisia's phosphate industry in Gafsa produces millions of tonnes of <strong>phosphogypsum waste</strong> annually. Chemical plants in Gabès discharge acidic effluents directly into the sea. Sfax's industrial zone releases heavy metals and organic pollutants. Solutions require strict enforcement of environmental regulations (Law 88-91), cleaner production technology, and a transition to circular economy principles.`},
+];
+
+const DYK_FACTS = [
+  '🌊 The Gulf of Gabès is home to the largest shallow water ecosystem in the Mediterranean — and one of the most threatened by industrial pollution.',
+  '🌳 Tunisia has only 6.5% forest cover, among the lowest in North Africa. Reforestation with native species is a declared national priority.',
+  '☀️ Tunisia receives over 3,000 hours of sunshine per year — making it one of the best locations in the world for solar energy transition.',
+  '🏔️ The Zaghouan mountain range supplies over 60% of Tunis\'s drinking water, transported through ancient Roman aqueducts that have been in continuous use for 2,000 years.',
+  '🐟 Phosphate discharges in the Gulf of Gabès have reduced commercial fish catches by over 70% in the past three decades, devastating thousands of fishing families.',
+  '🌡️ Average temperatures in southern Tunisia have risen by 1.8°C since 1950 — nearly double the global average — intensifying desertification.',
+];
+
+function buildEducation() {
+  document.getElementById('edu-grid').innerHTML = EDU_TOPICS.map(t =>
+    `<div class="edu-card">
+      <div class="edu-icon">${t.icon}</div>
+      <div class="edu-title" style="color:${t.color}">${t.title}</div>
+      <div class="edu-body">${t.body}</div>
+    </div>`
+  ).join('');
+
+  document.getElementById('dyk-list').innerHTML = DYK_FACTS.map(f =>
+    `<div class="dyk-item">${f}</div>`
+  ).join('');
+}
+
+/* ══════════════════════════════════════════════════════════════════
+   10. MDHILLA PAGE
+   ══════════════════════════════════════════════════════════════════ */
+let chartMdhilla = null;
+
+const MDHILLA_CHALLENGES = [
+  'Permanent dust clouds from open-pit mining (PM2.5 regularly exceeds 200 μg/m³ — 8× WHO limit)',
+  'Groundwater contamination with heavy metals: cadmium, arsenic, fluoride, and lead',
+  'Phosphogypsum stacks leaching acidic runoff into soil and water table for decades',
+  'Complete loss of agricultural land across a 30km radius around mining sites',
+  'Wadi Bayech river permanently and irreversibly contaminated by mine tailings',
+  'Acid rain from SO₂ emissions affecting vegetation and crops across 50km radius',
+  'Soil salination from chemical leaching makes agriculture impossible',
+];
+const MDHILLA_HEALTH = [
+  'Cancer rates 3× the national Tunisian average — documented in multiple studies',
+  'Chronic respiratory disease (asthma, bronchitis, COPD) in 40%+ of adult population',
+  'Kidney disease directly linked to heavy metal exposure in drinking water',
+  'Birth defects and developmental disorders in children at elevated rates',
+  'Dental fluorosis in children from high fluoride levels in water supply',
+  'Skin and chronic eye conditions from dust and chemical exposure',
+  'Reduced life expectancy — estimated 8-12 years below national average',
+];
+const MDHILLA_RECS = [
+  {label:'Immediate Actions', body:'Install real-time air and water quality monitoring. Enforce dust suppression at all mine sites immediately. Provide free medical screening and treatment for all affected residents. Establish a health compensation fund financed by the CPG.'},
+  {label:'Short-term (1–3 years)', body:'Mandate phosphogypsum containment with impermeable lining. Construct water treatment plants to restore safe drinking water. Remediate contaminated soil in residential zones. Establish 2km buffer zones between mining operations and communities.'},
+  {label:'Long-term (5–10 years)', body:'Transition the regional economy from extractive mining to renewable energy manufacturing, eco-tourism, and sustainable date palm agriculture. Rehabilitate all mined lands. Restore the Wadi Bayech ecosystem. Invest in clean phosphate processing technology.'},
+  {label:'Policy & Governance', body:'Enforce Tunisia\'s existing environmental laws (Law 88-91) with criminal penalties. Require comprehensive Environmental Impact Assessments for all mining expansions. Empower local communities with independent environmental monitoring. Ratify and implement all pending international environmental conventions.'},
+];
+
+function buildMdhilla() {
+  const g = GOVS.find(x => x.id === 'gafsa');
+
+  // KPIs
+  document.getElementById('mdhilla-kpis').innerHTML = [
+    {label:'Air Quality (AQI)', val:g.aqi+'/100', col:scoreColor(g.aqi)},
+    {label:'Water Quality',     val:g.water+'/100',col:scoreColor(g.water)},
+    {label:'Soil Quality',      val:g.soil+'/100', col:scoreColor(g.soil)},
+    {label:'Pollution Level',   val:g.poll+'%',    col:'#ef4444'},
+    {label:'Overall Rating',    val:g.overall+'/100', col:scoreColor(g.overall)},
+    {label:'Status',            val:'CRITICAL',    col:'#ef4444'},
+  ].map(k =>
+    `<div class="kpi" style="border-color:${k.col}35">
+      <div class="kpi-label">${k.label}</div>
+      <div class="kpi-value" style="color:${k.col}">${k.val}</div>
+    </div>`
+  ).join('');
+
+  // Lists
+  document.getElementById('mdhilla-challenges').innerHTML = MDHILLA_CHALLENGES.map(c =>
+    `<li style="border-bottom-color:rgba(249,115,22,.1)">${c}</li>`).join('');
+  document.getElementById('mdhilla-health').innerHTML = MDHILLA_HEALTH.map(h =>
+    `<li style="border-bottom-color:rgba(168,85,247,.1)">${h}</li>`).join('');
+
+  // Recs
+  document.getElementById('mdhilla-recs').innerHTML = MDHILLA_RECS.map(r =>
+    `<div class="rec-block">
+      <div class="rec-label">→ ${r.label}</div>
+      <div class="rec-body">${r.body}</div>
+    </div>`
+  ).join('');
+
+  // Chart
+  if (chartMdhilla) chartMdhilla.destroy();
+  const quarters = ['2022-Q3','2022-Q4','2023-Q1','2023-Q2','2023-Q3','2023-Q4'];
+  chartMdhilla = new Chart(document.getElementById('chartMdhilla').getContext('2d'), {
+    type: 'line',
+    data: {
+      labels: quarters,
+      datasets: [
+        {label:'AQI Score',     data:[27,24,22,25,21,22],   borderColor:'#22c55e', backgroundColor:'transparent', borderWidth:2, tension:.35, pointRadius:4, pointBackgroundColor:'#22c55e'},
+        {label:'Water Quality', data:[31,29,28,30,27,28],   borderColor:'#0ea5e9', backgroundColor:'transparent', borderWidth:2, tension:.35, pointRadius:4, pointBackgroundColor:'#0ea5e9'},
+        {label:'Pollution Lvl', data:[88,90,93,91,94,92],   borderColor:'#ef4444', backgroundColor:'transparent', borderWidth:2, tension:.35, pointRadius:4, pointBackgroundColor:'#ef4444', borderDash:[5,3]},
+      ]
+    },
+    options: {
+      responsive: true, maintainAspectRatio: false,
+      plugins: { legend:{display:false}, tooltip:{mode:'index',intersect:false} },
+      scales: {
+        x: { ticks:{color:'#5e8aaa',font:{size:11}}, grid:{color:'#1a3048'} },
+        y: { min:0, max:100, ticks:{color:'#5e8aaa',font:{size:11}}, grid:{color:'#1a3048'} }
+      }
+    }
+  });
+}
+
+/* ══════════════════════════════════════════════════════════════════
+   11. ALERT TICKER
+   ══════════════════════════════════════════════════════════════════ */
+let alertTickerIdx = 0;
+function tickAlerts() {
+  alertTickerIdx = (alertTickerIdx + 1) % ALERTS.length;
+  const a    = ALERTS[alertTickerIdx];
+  const icon = a.sev === 'critical' ? '🔴' : a.sev === 'warning' ? '🟡' : '🔵';
+  const text = `${icon} ${a.title} — ${a.msg.slice(0, 90)}…`;
+  document.getElementById('alert-text').textContent = text;
+}
+setInterval(tickAlerts, 6500);
+
+/* ══════════════════════════════════════════════════════════════════
+   12. INIT
+   ══════════════════════════════════════════════════════════════════ */
+let pagesBuilt = false;
+function buildAllPages() {
+  if (pagesBuilt) return;
+  pagesBuilt = true;
+  buildMap();
+  buildDashboard();
+  buildAlerts();
+  buildStats();
+  buildEducation();
+  buildMdhilla();
+}
+</script>
+</body>
+</html>
